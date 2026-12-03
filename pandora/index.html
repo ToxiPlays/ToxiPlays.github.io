@@ -23,7 +23,7 @@
 </head>
 <body>
     <header>
-        <h1>🔮 Pandora's Box</h1>
+        <h1>Pandora's Box</h1>
         <button id="hamburger-btn" class="hamburger-btn">☰</button>
     </header>
     <nav id="menu" class="menu hidden">
@@ -128,6 +128,7 @@
                 <h3>Playback Features</h3>
                 <ul>
                     <li><strong>Play Tracks:</strong> Click the play button on any track to start playback. Every song autoplays according to the tracklist order, so this is a great way to observe the flow of your album.</li>
+                    <li><strong>Gapless Playback:</strong> Every track seamlessly flows into one another. No breaks. Thinking about track-by-track transitions? We can help with that!</li>
                     <li><strong>Controls:</strong> Use the prev/next buttons and volume slider to take control of the action.</li>
                     <li><strong>Minimize Player:</strong> Too much space on your screen? Minimize the player with the (-) button and the album will continue playing. Out of sight, out of mind.</li>
                 </ul>
@@ -143,29 +144,29 @@
         </div>
         <div id="audio-player" class="hidden">
             <button id="minimize-player-btn" class="minimize-btn"></button>
-            <div id="waveform"></div>
+            <div class="player-body">
+                <div class="player-left">
+                    <input type="range" id="volume-slider" class="vertical-seekbar" min="0" max="100" value="70">
+                    <img class="playing-cover-art" src='' />
+                </div>
+                <div class="player-right">
+                    <h2 class="track-title explicit-track-title">Forreal Doe Freestyle</h2>
+                    <h4 class="track-subtitle">Track 6 of <i>Purple City</i></h4>
+                    <input type="range" id="seek-bar" class="seek-bar" value="0" min="0" max="100" step="0.1">
+                    <div id="player-controls">
+                        <button id="prev-btn">Prev</button>
+                        <button id="play-pause-btn">Play</button>
+                        <button id="next-btn">Next</button>
+                        <!--<button id="shuffle-btn">Shuffle</button>
+                        <button id="repeat-btn">Repeat</button>-->
+                    </div>
+                </div>
+            </div>
             <div id="synced-lyrics" class="hidden">
                 <div id="lyrics-viewport"></div>
             </div>
-            <div id="player-controls">
-                <button id="prev-btn">Prev</button>
-                <button id="play-pause-btn">Pause</button>
-                <button id="next-btn">Next</button>
-                <!--<button id="shuffle-btn">Shuffle</button>
-                <button id="repeat-btn">Repeat</button>-->
-            </div>
-            <div id="player-bottom">
-                <div id="current-track-info"></div>
-                <div id="player-time">
-                    <span id="current-time">00:00</span>
-                    <input type="range" id="volume-slider" min="0" max="100" value="70" class="volume-slider">
-                    <span id="duration-time">00:00</span>
-                </div>
-                <button id="close-player-btn">Close Player</button>
-            </div>
         </div>
     </main>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/wavesurfer.js/7.7.15/wavesurfer.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="/pandora/script.js" defer></script>
 </body>
