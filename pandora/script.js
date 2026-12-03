@@ -130,7 +130,7 @@ function setMediaSessionMetadata(track, album) {
     }
 
     navigator.mediaSession.metadata = new MediaMetadata({
-        title: track.name,
+        title: `#{track.name}${track.explicit ? " 🅴" : ""}`,
         artist: track.writers || settings.defaultWriters || 'Pandora\'s Box',
         album: album.title,
         artwork
