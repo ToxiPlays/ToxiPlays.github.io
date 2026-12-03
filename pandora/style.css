@@ -659,3 +659,117 @@ button.active {
     margin: 10px 0;
     width: 100%;
 }
+
+.player-body {
+    display: flex;
+    gap: 3em;
+    justify-content: center;
+    align-items: center;
+}
+
+.playing-cover-art {
+    height: 10em;
+    border-radius: 7%;
+}
+
+.track-title {
+    margin: 0;
+    margin-top: 6%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 20em;
+}
+
+.track-subtitle {
+    margin: 0;
+    margin-top: 3%;
+    margin-bottom: 3%;
+}
+
+.explicit-track-title::after {
+    content: 'E';
+    margin-left: 0.5rem;
+    background-color: #c9c9c9;
+    color: white;
+    font-size: 0.8em;
+    font-weight: 500;
+    line-height: 1;
+    border-radius: 2px;
+    padding: 0.15em;
+    user-select: none;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.vertical-seekbar {
+    writing-mode: vertical-lr;
+    direction: rtl; /* Makes bottom = 0 and top = 100 */
+    width: 16px;
+    height: 10em;
+    cursor: pointer;
+}
+
+.seek-bar {
+  --progress: 0%;
+  --track-height: 6px;
+  --thumb-size: 16px;
+  --played-color: rgba(255, 96, 122, 1);
+
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--track-height);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+
+  margin-top: 0;
+
+  /* Gray track, with the gradient filling up to --progress */
+  background-color: #d3d3d3;
+  background-image: linear-gradient(
+    90deg,
+    rgba(138, 51, 65, 1) 0%,
+    rgba(255, 96, 122, 1) 82%,
+    rgba(255, 161, 176, 1) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: var(--progress) 100%;
+}
+
+/* Chrome, Safari, Edge, Opera Thumb */
+.seek-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 50%;
+  background: var(--played-color);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.seek-bar::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Firefox Thumb */
+.seek-bar::-moz-range-thumb {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border: none;
+  border-radius: 50%;
+  background: var(--played-color);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.seek-bar::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Keyboard Focus Accessibility */
+.seek-bar:focus-visible {
+  box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.4);
+}
